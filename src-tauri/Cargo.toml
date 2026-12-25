@@ -1,0 +1,24 @@
+[package]
+name = "personal-course-studio"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "course_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# protocol-asset : lecture des vidéos et miniatures, limitée par tauri.conf.json
+tauri = { version = "2", features = ["protocol-asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Suppression récupérable : envoi à la Corbeille
+trash = "5"
+thiserror = "2"
+# statvfs : espace disque disponible (déjà présent dans l'arbre de Tauri)
+libc = "0.2"
+# "bundled" : version de SQLite figée avec l'application
+rusqlite = { version = "0.40", features = ["bundled"] }

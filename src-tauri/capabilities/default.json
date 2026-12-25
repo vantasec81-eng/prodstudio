@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Fenêtre principale : commandes de base uniquement",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
